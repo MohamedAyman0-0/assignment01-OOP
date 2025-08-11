@@ -20,6 +20,5 @@ class Program
             Console.WriteLine(day);
         }
     }
-
 }
 #endregion
