@@ -57,39 +57,69 @@
 //    }
 //}
 //#endregion
-#region 3.  Permissions with Flags: Add, Remove, Check
-[Flags]
-enum Permissions
+//#region 3.  Permissions with Flags: Add, Remove, Check
+//[Flags]
+//enum Permissions
+//{
+//    None = 0,
+//    Read = 1 << 0,    // 1
+//    Write = 1 << 1,   // 2
+//    Delete = 1 << 2,  // 4
+//    Execute = 1 << 3  // 8
+//}
+
+//class Program
+//{
+//    static void Main()
+//    {
+//        Permissions userPerms = Permissions.None;
+
+//        userPerms |= Permissions.Read | Permissions.Write;
+//        Console.WriteLine($"Current permissions: {userPerms}");
+
+//        
+//        bool hasWrite = (userPerms & Permissions.Write) == Permissions.Write;
+//        Console.WriteLine($"Has Write permission? {hasWrite}");
+
+//       
+//        userPerms &= ~Permissions.Read;
+//        Console.WriteLine($"After removing Read: {userPerms}");
+
+//       
+//        Console.WriteLine($"Has Execute permission? {userPerms.HasFlag(Permissions.Execute)}");
+//    }
+//}
+//#endregion
+#region 4. Colors Enum & Checking for Primary Color
+
+
+enum Colors
 {
-    None = 0,
-    Read = 1 << 0,    // 1
-    Write = 1 << 1,   // 2
-    Delete = 1 << 2,  // 4
-    Execute = 1 << 3  // 8
+    Red,
+    Green,
+    Blue,
+    Yellow,
+    Black
 }
 
 class Program
 {
     static void Main()
     {
-        Permissions userPerms = Permissions.None;
+        Console.Write("Enter a color name: ");
+        var input = Console.ReadLine();
 
-        // Add permissions
-        userPerms |= Permissions.Read | Permissions.Write;
-        Console.WriteLine($"Current permissions: {userPerms}");
-
-        // Check for Write
-        bool hasWrite = (userPerms & Permissions.Write) == Permissions.Write;
-        Console.WriteLine($"Has Write permission? {hasWrite}");
-
-        // Remove Read
-        userPerms &= ~Permissions.Read;
-        Console.WriteLine($"After removing Read: {userPerms}");
-
-        // Alternatively using HasFlag
-        Console.WriteLine($"Has Execute permission? {userPerms.HasFlag(Permissions.Execute)}");
+        if (Enum.TryParse<Colors>(input, true, out var color))
+        {
+            bool isPrimary = color == Colors.Red || color == Colors.Green || color == Colors.Blue;
+            Console.WriteLine(isPrimary
+                ? $"{color} is a primary color."
+                : $"{color} is not a primary color.");
+        }
+        else
+        {
+            Console.WriteLine("Invalid color name provided.");
+        }
     }
 }
-#endregion
-#region
 #endregion
