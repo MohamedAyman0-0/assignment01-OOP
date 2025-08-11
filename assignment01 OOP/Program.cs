@@ -1,27 +1,27 @@
 ﻿using System;
-//#region 1. WeekDays Enum & Printing All Days
-//enum WeekDays
-//{
-//    Monday,
-//    Tuesday,
-//    Wednesday,
-//    Thursday,
-//    Friday,
-//    Saturday,
-//    Sunday
-//}
+#region 1. WeekDays Enum & Printing All Days
+enum WeekDays
+{
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday,
+    Saturday,
+    Sunday
+}
 
-//class Program
-//{
-//    static void Main()
-//    {
-//        foreach (var day in Enum.GetNames(typeof(WeekDays)))
-//        {
-//            Console.WriteLine(day);
-//        }
-//    }
-//}
-//#endregion
+class Program
+{
+    static void Main()
+    {
+        foreach (var day in Enum.GetNames(typeof(WeekDays)))
+        {
+            Console.WriteLine(day);
+        }
+    }
+}
+#endregion
 //#region 2.Seasons Enum & Month Range Based on Input
 //enum Season
 //{
@@ -77,49 +77,49 @@
 //        userPerms |= Permissions.Read | Permissions.Write;
 //        Console.WriteLine($"Current permissions: {userPerms}");
 
-//        
+
 //        bool hasWrite = (userPerms & Permissions.Write) == Permissions.Write;
 //        Console.WriteLine($"Has Write permission? {hasWrite}");
 
-//       
+
 //        userPerms &= ~Permissions.Read;
 //        Console.WriteLine($"After removing Read: {userPerms}");
 
-//       
+
 //        Console.WriteLine($"Has Execute permission? {userPerms.HasFlag(Permissions.Execute)}");
 //    }
 //}
 //#endregion
-#region 4. Colors Enum & Checking for Primary Color
+//#region 4. Colors Enum & Checking for Primary Color
 
 
-enum Colors
-{
-    Red,
-    Green,
-    Blue,
-    Yellow,
-    Black
-}
+//enum Colors
+//{
+//    Red,
+//    Green,
+//    Blue,
+//    Yellow,
+//    Black
+//}
 
-class Program
-{
-    static void Main()
-    {
-        Console.Write("Enter a color name: ");
-        var input = Console.ReadLine();
+//class Program
+//{
+//    static void Main()
+//    {
+//        Console.Write("Enter a color name: ");
+//        var input = Console.ReadLine();
 
-        if (Enum.TryParse<Colors>(input, true, out var color))
-        {
-            bool isPrimary = color == Colors.Red || color == Colors.Green || color == Colors.Blue;
-            Console.WriteLine(isPrimary
-                ? $"{color} is a primary color."
-                : $"{color} is not a primary color.");
-        }
-        else
-        {
-            Console.WriteLine("Invalid color name provided.");
-        }
-    }
-}
-#endregion
+//        if (Enum.TryParse<Colors>(input, true, out var color))
+//        {
+//            bool isPrimary = color == Colors.Red || color == Colors.Green || color == Colors.Blue;
+//            Console.WriteLine(isPrimary
+//                ? $"{color} is a primary color."
+//                : $"{color} is not a primary color.");
+//        }
+//        else
+//        {
+//            Console.WriteLine("Invalid color name provided.");
+//        }
+//    }
+//}
+//#endregion
