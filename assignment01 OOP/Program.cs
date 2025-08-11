@@ -62,10 +62,10 @@
 //enum Permissions
 //{
 //    None = 0,
-//    Read = 1 << 0,    // 1
-//    Write = 1 << 1,   // 2
-//    Delete = 1 << 2,  // 4
-//    Execute = 1 << 3  // 8
+//    Read = 1 << 0,    
+//    Write = 1 << 1,   
+//    Delete = 1 << 2,  
+//    Execute = 1 << 3  
 //}
 
 //class Program
@@ -77,15 +77,15 @@
 //        userPerms |= Permissions.Read | Permissions.Write;
 //        Console.WriteLine($"Current permissions: {userPerms}");
 
-//        
+
 //        bool hasWrite = (userPerms & Permissions.Write) == Permissions.Write;
 //        Console.WriteLine($"Has Write permission? {hasWrite}");
 
-//       
+
 //        userPerms &= ~Permissions.Read;
 //        Console.WriteLine($"After removing Read: {userPerms}");
 
-//       
+
 //        Console.WriteLine($"Has Execute permission? {userPerms.HasFlag(Permissions.Execute)}");
 //    }
 //}
